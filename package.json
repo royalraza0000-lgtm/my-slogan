@@ -1,0 +1,1 @@
+{"name":"my-slogan","version":"0.1.0","private":true,"packageManager":"pnpm@10.6.0","scripts":{"dev":"pnpm --parallel --filter @myslogan/web --filter @myslogan/api dev","dev:web":"pnpm --filter @myslogan/web dev","dev:api":"pnpm --filter @myslogan/api dev","build":"pnpm --filter @myslogan/web build && pnpm --filter @myslogan/api build"},"engines":{"node":">=20.11"}}
