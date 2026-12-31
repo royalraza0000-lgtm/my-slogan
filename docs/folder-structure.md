@@ -83,7 +83,7 @@ my-slogan/
 
 - Existing: pnpm workspace with `apps/web`, `apps/api`, root config, `docs/`, and GitHub Actions.
 - Existing: NestJS Calls module and health controller.
-- Existing: Prisma schema file (migration history and runtime integration still need implementation/verification).
-- Needs refactor: frontend dashboard is concentrated in `apps/web/src/app/page.tsx`.
-- Needs refactor: backend currently has only a small Calls module and root health controller; the target modules above are not implemented yet.
+- Existing: Prisma schema, PostgreSQL initial migration, PrismaService, and global PrismaModule are now present on the feature branch. Database connectivity and migration application still require a configured PostgreSQL instance.
+- Partially refactored: the dashboard implementation lives in `apps/web/src/features/dashboard/dashboard-page.tsx`; the remaining dashboard UI, calls UI, navigation, reusable components, hooks, providers, API client, and types still need feature-level separation.
+- Needs refactor: backend has the Calls module, health controller, and database foundation; authentication, organizations, users, contacts, and other target modules are not implemented yet.
 - Not done by this document: creating production features, database migrations, authentication, or provider integrations.
