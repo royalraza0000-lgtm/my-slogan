@@ -11,7 +11,7 @@ export class CallsController {
       return this.calls.list(10);
     }
 
-    if (!/^\\d+$/.test(limit)) {
+    if (!/^\d+$/.test(limit)) {
       throw new BadRequestException("limit must be an integer between 1 and 100");
     }
 
