@@ -5,9 +5,26 @@ datasource db {
  provider = "postgresql"
  url = env("DATABASE_URL")
 }
-enum MembershipRole { OWNER ADMIN MANAGER AGENT ANALYST }
-enum CallDirection { INBOUND OUTBOUND }
-enum CallStatus { QUEUED RINGING ANSWERED MISSED BUSY FAILED COMPLETED }
+enum MembershipRole {
+  OWNER
+  ADMIN
+  MANAGER
+  AGENT
+  ANALYST
+}
+enum CallDirection {
+  INBOUND
+  OUTBOUND
+}
+enum CallStatus {
+  QUEUED
+  RINGING
+  ANSWERED
+  MISSED
+  BUSY
+  FAILED
+  COMPLETED
+}
 model Organization {
  id String @id @default(uuid()) @db.Uuid
  name String
