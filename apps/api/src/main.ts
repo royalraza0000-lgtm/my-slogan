@@ -35,7 +35,10 @@ async function bootstrap() {
 
   app.setGlobalPrefix("api/v1");
   app.enableCors({
-    origin: (origin, callback) => {
+    origin: (
+      origin: string | undefined,
+      callback: (error: Error | null, allow?: boolean) => void,
+    ) => {
       // Requests without an Origin header are non-browser/server-to-server requests.
       callback(null, !origin || allowedOrigins.has(origin));
     },
