@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "feature/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Install and build workspace
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.6.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The repository's lockfile exists in the user's local commit but has not
+      # been pushed to this PR branch. Do not enable setup-node's pnpm cache
+      # until pnpm-lock.yaml is committed to the repository.
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Build API
+        run: pnpm --filter @myslogan/api build
+
+      - name: Lint frontend
+        run: pnpm --filter @myslogan/web lint
+
+      - name: Build frontend
+        run: pnpm --filter @myslogan/web build
